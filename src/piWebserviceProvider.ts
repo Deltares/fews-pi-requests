@@ -224,8 +224,8 @@ export class PiWebserviceProvider {
    */
   async getHistoryEdits(filter: HistoryEditsFilter): Promise<HistoryEditsResponse> {
     let url = filter.editUrl
-    for (const time in filter.times) {
-      url = url + '&times=' + filter.times[time]
+    for (const time of filter.times) {
+      url = url + '&times=' + time
     }
     const res = await this.webservice.getData<HistoryEditsResponse>(url)
     return res.data
