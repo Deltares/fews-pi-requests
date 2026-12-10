@@ -11,6 +11,11 @@ export default defineConfig({
     singleQuote: true,
     semi: false,
   },
+  lint: {
+    jsPlugins: [{ name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' }],
+    rules: { 'vite-plus/prefer-vite-plus-imports': 'error' },
+    options: { typeAware: true, typeCheck: true },
+  },
   build: {
     lib: {
       entry: resolveRelativePath('src/index.ts'),

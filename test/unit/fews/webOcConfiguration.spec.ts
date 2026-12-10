@@ -84,20 +84,20 @@ describe('webOcConfig', function () {
 
   it('get static resource', async function () {
     const provider = new PiWebserviceProvider('https://mock.dev/fewswebservices')
-    const results = await provider.resourcesStaticUrl('css/style.css')
+    const results = provider.resourcesStaticUrl('css/style.css')
     expect(results.toString()).toStrictEqual(
       'https://mock.dev/fewswebservices/rest/fewspiservice/v1/resources/static/css/style.css',
     )
 
-    const resultsAbsolute = await provider.resourcesStaticUrl('https://mydomain.com/css/style.css')
+    const resultsAbsolute = provider.resourcesStaticUrl('https://mydomain.com/css/style.css')
     expect(resultsAbsolute.toString()).toStrictEqual('https://mydomain.com/css/style.css')
 
-    const resultsHttpsPath = await provider.resourcesStaticUrl('https/css/style.css')
+    const resultsHttpsPath = provider.resourcesStaticUrl('https/css/style.css')
     expect(resultsHttpsPath.toString()).toStrictEqual(
       'https://mock.dev/fewswebservices/rest/fewspiservice/v1/resources/static/https/css/style.css',
     )
 
-    const resultsHttpPath = await provider.resourcesStaticUrl('http/css/style.css')
+    const resultsHttpPath = provider.resourcesStaticUrl('http/css/style.css')
     expect(resultsHttpPath.toString()).toStrictEqual(
       'https://mock.dev/fewswebservices/rest/fewspiservice/v1/resources/static/http/css/style.css',
     )

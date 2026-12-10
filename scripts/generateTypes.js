@@ -201,7 +201,9 @@ const generateTypes = async (schemas) => {
       })
       fs.writeFileSync(schema.output, formattedTs)
     } catch (error) {
-      console.error(`Error processing file ${schema.url}: ${error}`)
+      console.error(
+        `Error processing file ${schema.url}: ${error instanceof Error ? error.message : String(error)}`,
+      )
     }
   }
 }
